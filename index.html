@@ -222,45 +222,6 @@
   }
   .sat-label .v { color: var(--blue); margin-left: 8px; }
 
-  /* ---------- Countdown ---------- */
-  .countdown-wrap {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin: 0 -40px;
-    padding: 32px 40px;
-  }
-  .countdown {
-    max-width: 1280px; margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 48px;
-  }
-  .countdown-left { display: flex; flex-direction: column; gap: 8px; }
-  .countdown-left .target {
-    font-size: 22px; font-weight: 500; letter-spacing: -0.01em;
-  }
-  .countdown-left .target .pin { color: var(--blue-soft); margin-left: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; }
-  .timer { display: flex; gap: 8px; }
-  .timer .unit {
-    background: var(--paper-2);
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    padding: 14px 18px;
-    min-width: 88px;
-    text-align: center;
-    box-shadow: 0 1px 0 rgba(11,15,20,0.03);
-  }
-  .timer .num {
-    font-size: 36px; font-weight: 600; letter-spacing: -0.02em;
-    line-height: 1; font-variant-numeric: tabular-nums;
-  }
-  .timer .lbl {
-    margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
-    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-  }
-  .timer .sep { align-self: center; color: var(--muted-2); font-size: 24px; padding: 0 2px; }
-
   /* ---------- Generic section ---------- */
   section.block { padding: 96px 0; }
   .section-head {
@@ -451,13 +412,8 @@
     .shell { padding: 24px 24px 40px; }
     .hero { grid-template-columns: 1fr; gap: 48px; padding: 24px 0 40px; min-height: auto; }
     .hero-visual { max-width: 380px; justify-self: start; }
-    .countdown-wrap { margin: 0 -24px; padding: 28px 24px; }
-    .countdown { grid-template-columns: 1fr; gap: 24px; }
     .pillars, .clients { grid-template-columns: 1fr; }
     .badges { grid-template-columns: repeat(2, 1fr); }
-    .timer .unit { min-width: 64px; padding: 12px 10px; }
-    .timer .num { font-size: 24px; }
-    .timer .sep { display: none; }
     footer { grid-template-columns: 1fr; text-align: left; }
     footer .right { text-align: left; }
     .top-meta { display: none; }
@@ -495,7 +451,7 @@
     <div class="hero-copy">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span class="label">Launching Q3 · 2026 · for ISPs &amp; MSOs</span>
+        <span class="label">Coming soon · for ISPs &amp; MSOs</span>
       </div>
 
       <h1 class="headline">
@@ -599,25 +555,6 @@
       <div class="sat-label" style="left: 50%; top: 85%;">COMPLIANCE<span class="v">// dot+li</span></div>
     </div>
   </section>
-
-  <!-- COUNTDOWN -->
-  <div class="countdown-wrap">
-    <div class="countdown">
-      <div class="countdown-left">
-        <div class="mono">T-MINUS · public release</div>
-        <div class="target">August 14, 2026 <span class="pin">09:00 IST · Bengaluru</span></div>
-      </div>
-      <div class="timer" id="timer">
-        <div class="unit"><div class="num" data-d>00</div><div class="lbl">Days</div></div>
-        <div class="sep">:</div>
-        <div class="unit"><div class="num" data-h>00</div><div class="lbl">Hours</div></div>
-        <div class="sep">:</div>
-        <div class="unit"><div class="num" data-m>00</div><div class="lbl">Minutes</div></div>
-        <div class="sep">:</div>
-        <div class="unit"><div class="num" data-s>00</div><div class="lbl">Seconds</div></div>
-      </div>
-    </div>
-  </div>
 
   <!-- PILLARS -->
   <section class="block">
@@ -797,30 +734,6 @@
 </div>
 
 <script>
-  // ---- Countdown ----
-  const target = new Date('2026-08-14T09:00:00+05:30').getTime();
-  const els = {
-    d: document.querySelector('[data-d]'),
-    h: document.querySelector('[data-h]'),
-    m: document.querySelector('[data-m]'),
-    s: document.querySelector('[data-s]'),
-  };
-  function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
-  function tick() {
-    const now = Date.now();
-    let diff = Math.max(0, target - now);
-    const d = Math.floor(diff / (1000*60*60*24)); diff -= d*86400000;
-    const h = Math.floor(diff / (1000*60*60));    diff -= h*3600000;
-    const m = Math.floor(diff / (1000*60));       diff -= m*60000;
-    const s = Math.floor(diff / 1000);
-    els.d.textContent = pad(d);
-    els.h.textContent = pad(h);
-    els.m.textContent = pad(m);
-    els.s.textContent = pad(s);
-  }
-  tick();
-  setInterval(tick, 1000);
-
   // ---- Mesh slow rotation ----
   const mesh = document.getElementById('mesh-rotate');
   let angle = 0;
